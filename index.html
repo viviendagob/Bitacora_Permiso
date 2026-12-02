@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitácora de Permisos de Trabajo</title>
+<style>
+:root{--a:#c8102e;--dk:#232a33;--ink:#1c2430;--mut:#5c6877;--line:#e3e7ec;--bg:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+button{font:inherit;font-weight:600;min-height:42px;padding:0 18px;border:1px solid #cfd6de;border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
+button:hover{border-color:#8f9baa}
+button.p{background:var(--dk);border-color:var(--dk);color:#fff}button.p:hover{background:#000}
+button.ok{background:#14663a;border-color:#14663a;color:#fff}
+button.no{color:#9b1c1c;border-color:#d9a3a3}
+button.on{background:var(--dk);border-color:var(--dk);color:#fff}
+button.sm{min-height:34px;padding:0 14px;font-size:13px;background:#eef0f3;border-color:#eef0f3}
+button:disabled{opacity:.55;cursor:wait}
+input,select,textarea{font:inherit;padding:11px 12px;border:1px solid #d5dbe2;border-radius:10px;background:#fff;width:100%;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #e9a3ae;border-color:var(--a)}
+input:disabled{background:#f1f3f5;color:var(--mut)}
+label{display:grid;gap:6px;font-weight:600;font-size:13px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0}
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.lado{position:relative;overflow:hidden;background:linear-gradient(145deg,#1a2028 0%,#2b3440 100%);color:#fff;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.lado::before{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.55),rgba(200,16,46,0) 70%)}
+.lado::after{content:"";position:absolute;left:-100px;bottom:-160px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 60px rgba(255,255,255,.03),0 0 0 120px rgba(255,255,255,.02)}
+.lado>*{position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:14px}
+.logo i{font-style:normal;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--a);font-weight:800;font-size:18px}
+.logo b{font-size:13px;letter-spacing:.14em;line-height:1.3}
+.lado h1{font-size:38px;line-height:1.15;margin:0 0 14px;max-width:520px}
+.lado p{color:#c9d2dc;max-width:480px;margin:0 0 28px;font-size:15px}
+.feat{display:grid;gap:16px;max-width:480px}
+.feat div{display:flex;gap:14px;align-items:flex-start;color:#dfe6ee}
+.feat span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);font-weight:700;font-size:13px}
+.lado small{color:#8f9bab}
+.caja{display:flex;align-items:center;justify-content:center;padding:32px;background:#fff}
+.form{width:100%;max-width:380px;display:grid;gap:16px}
+.form h2{font-size:26px}.form .sub{color:var(--mut);margin-top:-8px}
+.pw{position:relative}.pw input{padding-right:84px}
+.pw button{position:absolute;right:6px;top:6px;min-height:30px;padding:0 10px;border:0;background:#eef0f3;font-size:12px}
+.form .go{min-height:48px;font-size:15px;width:100%}
+.top{background:#fff;border-bottom:1px solid var(--line);position:relative}
+.top::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--a) 0 35%,var(--dk) 35% 100%)}
+.top .in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.marca{border-left:5px solid var(--a);padding-left:12px;display:grid}
+.marca small{font-size:11px;letter-spacing:.1em;color:var(--mut);font-weight:700}.marca b{font-size:20px}
+.usr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mut)}
+.av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--a);color:#fff;font-weight:700;font-size:13px}
+nav{max-width:1180px;margin:20px auto 0;padding:0 24px}
+.pills{background:#eceef1;border-radius:999px;padding:6px;display:flex;gap:4px;flex-wrap:wrap}
+.pills button{border:0;background:transparent;border-radius:999px;min-height:40px;color:#46515f}
+.pills button:hover{background:#e0e3e8}.pills button.on{background:var(--dk);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 8px;display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:16px;box-shadow:0 1px 2px rgba(20,30,40,.04)}
+.card>h2,.cab h2{border-left:4px solid var(--a);padding-left:10px}
+.cab{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--mut)}.tag{border-radius:999px;padding:3px 10px;background:#eef1f4;white-space:nowrap;font-size:12px;font-weight:600}
+.warn{background:#fff1d6;color:#6b3f00}.good{background:#dcefe3;color:#0f4f2d}.bad{background:#f8d9d9;color:#7a1414}
+.msg{border-radius:12px;padding:12px 16px;border:1px solid #c9d3de;background:#eef3f8}
+.msg.e{border-color:#e3a6a6;background:#fbeaea;color:#7a1414}
+.box{background:#f4f5f7;border-radius:10px;padding:12px;white-space:pre-line}
+.kpi{font-size:34px;font-weight:700;line-height:1}.kp{gap:4px;border-top:4px solid var(--a)}.kp b{font-size:14px}.kp small{font-size:12px}
+.impr{display:none}
+button.r{background:var(--a);border-color:var(--a);color:#fff}button.r:hover{background:#a50d26}
+.banner{background:linear-gradient(135deg,#232a33,#323c49);color:#fff;border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-left:6px solid var(--a)}.banner small{letter-spacing:.12em;color:#b9c3cf;font-weight:700;font-size:11px}.banner h1{margin:4px 0 2px;font-size:26px}.banner span{color:#c9d2dc;font-size:13px}.banner button{border-color:#fff3}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e9edf1;vertical-align:top}
+th{background:#f4f5f7;font-weight:700;white-space:nowrap;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}tr.fila{cursor:pointer}tr.fila:hover{background:#fafbfc}
+.barra{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;margin:4px 0}
+.barra i{display:block;height:14px;background:var(--a);border-radius:7px}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);margin-top:6px}
+.paso{display:grid;justify-items:center;gap:8px;text-align:center;font-size:13px;color:var(--mut);position:relative}
+.paso::before{content:"";position:absolute;top:18px;left:-50%;width:100%;height:2px;background:#dfe3e8;z-index:0}
+.paso:first-child::before{display:none}
+.paso .c{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid #d3d9e0;font-weight:700}
+.paso.on{color:var(--ink);font-weight:700}.paso.on .c{background:var(--a);border-color:var(--a);color:#fff}
+.paso.ok .c{background:var(--dk);border-color:var(--dk);color:#fff}.paso.ok::before,.paso.on::before{background:var(--dk)}
+.prog{height:5px;background:#dfe3e8;border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--a);transition:width .25s}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 20px}.res small{color:var(--mut);display:block}
+.acciones{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pie{max-width:1180px;margin:8px auto 28px;padding:0 24px;text-align:center;color:#7a8594;font-size:12px}
+.demo{background:#fff1d6;color:#6b3f00;padding:8px 24px;text-align:center}
+@media(max-width:860px){.login{grid-template-columns:1fr}.lado{padding:32px 28px}.lado h1{font-size:28px}.feat{display:none}.pasos{font-size:11px}.paso .c{width:32px;height:32px}.paso::before{top:15px}}
+@media print{@page{size:A4 landscape;margin:10mm}.top,nav,.pie,.demo{display:none!important}main>*:not(.impr){display:none!important}body{background:#fff}main{padding:0;max-width:none}.impr{display:block!important}.impr h1{font-size:18px;border-left:5px solid #c8102e;padding-left:10px}.impr p{color:#444;margin:4px 0 10px}.impr table{min-width:0;font-size:7px}.impr th,.impr td{padding:3px;border:1px solid #bbb;word-break:break-word}.impr th{background:#232a33;color:#fff;text-transform:none;letter-spacing:0}}
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<script src="config.js"></script>
+<script>
+const ALM = (() => {
+  try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); return { l: localStorage, s: sessionStorage }; }
+  catch (e) { const m = () => { const o = {}; return { getItem: k => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } }; }; return { l: m(), s: m() }; }
+})();
+const CFG = window.CONFIG || { API_URL: '' };
+const DEMO = !CFG.API_URL;
+const LISTAS_DEMO = {"lugares": [{"lugar": "LUGAR DE EJEMPLO 1", "aa": "Autoridad de área de ejemplo", "al": "Autoridad local de ejemplo"}, {"lugar": "LUGAR DE EJEMPLO 2", "aa": "Autoridad de área de ejemplo", "al": "Autoridad local de ejemplo"}], "autoridades": ["AUTORIDAD 1", "AUTORIDAD 2"], "adcs": ["ADC DE EJEMPLO"], "empresas": ["TRANSBER", "RANSA", "EMPRESA DE EJEMPLO"], "historico": []};
+const uid = () => Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+const ESTADOS = ['NUEVO', 'SERIE', 'CERRADO', 'SUSPENDIDO'];
+const ETIQ = { num: 'N° de permiso', fecha: 'Fecha', act: 'Actividad', nivel: 'Nivel', turno: 'Turno', lugar: 'Lugar de ejecución', empresa: 'Empresa', tipo: 'Tipo', aut: 'Autoridad responsable', resp: 'Responsable de la tarea', sol: 'Solicitante', autz: 'Autorizante de área', adc: 'Responsable ADC', estado: 'Status del PT', docs: 'Documentos', proc: 'Procedimiento/Instructivo', obs: 'Observaciones/Medidas de control', pers: 'N° de personas', simops: 'SIMOPS', validacion: 'Validación ADC' };
+const FORM = [
+  ['1. Permiso y actividad', [['num', 'text'], ['act', 'text'], ['nivel', 'sel', ['N2', 'N3']], ['turno', 'sel', ['DIURNO', 'NOCTURNO']], ['tipo', 'sel', ['RUTINARIO', 'NO RUTINARIO']], ['estado', 'sel', ['NUEVO', 'SERIE']]]],
+  ['2. Lugar y responsables', [['lugar', 'lugar'], ['aut', 'aut'], ['resp', 'aut'], ['sol', 'text'], ['autz', 'text'], ['adc', 'adc']]],
+  ['3. Seguridad', [['docs', 'area'], ['proc', 'area'], ['obs', 'area'], ['pers', 'text'], ['simops', 'sel', ['NO', 'SI']]]]
+];
+const CAMBIABLES = ['act', 'nivel', 'turno', 'lugar', 'tipo', 'aut', 'resp', 'sol', 'autz', 'adc', 'estado', 'docs', 'proc', 'obs', 'pers', 'simops'];
+
+/* ---------- Servicio: real (Google) o demostración local ---------- */
+const guardado = JSON.parse(ALM.s.getItem('bitacora_sesion') || 'null');
+const S = { user: guardado, tab: null, L: null, regs: [], cambios: [], usuarios: [], draft: {}, paso: 1, abierto: '', cambio: null, msg: '', err: false, f: { q: '', estado: '', empresa: '', desde: '', hasta: '' }, claveNueva: null, ocupado: false, simops: false };
+
+async function llamar(accion, datos) {
+  if (DEMO) return demo(accion, datos || {}, S.user && S.user.token);
+  let j;
+  try {
+    const r = await fetch(CFG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion, datos: datos || {}, token: S.user && S.user.token }) });
+    j = await r.json();
+  } catch (e) { throw new Error('No se pudo conectar con el servicio. Revise su conexión a internet o avise al administrador.'); }
+  if (!j.ok) { if (/Sesión vencida/.test(j.error)) salir(true); throw new Error(j.error); }
+  return j.datos;
+}
+
+/* Servicio de demostración: guarda en este navegador, con las mismas reglas */
+function demoDB() {
+  let d = JSON.parse(ALM.l.getItem('bitacora_demo') || 'null');
+  if (!d) {
+    d = { usuarios: [
+      { usuario: 'admin', nombre: 'Administrador', empresa: '', rol: 'admin', clave: 'admin2026', activo: 'SI', debe: false },
+      { usuario: 'transber', nombre: 'Usuario Transber', empresa: 'TRANSBER', rol: 'contratista', clave: 'demo2026', activo: 'SI', debe: false },
+      { usuario: 'ransa', nombre: 'Usuario Ransa', empresa: 'RANSA', rol: 'contratista', clave: 'demo2026', activo: 'SI', debe: false },
+      { usuario: 'jefe', nombre: 'Jefatura', empresa: '', rol: 'jefatura', clave: 'demo2026', activo: 'SI', debe: false }],
+      regs: LISTAS_DEMO.historico.map(r => Object.assign({ creado_por: 'migración', creado_en: '2026-11-30' }, r)), cambios: [], sesiones: {} };
+    ALM.l.setItem('bitacora_demo', JSON.stringify(d));
+  }
+  return d;
+}
+const guardarDB = d => ALM.l.setItem('bitacora_demo', JSON.stringify(d));
+const hoyISO = () => new Date().toISOString().slice(0, 10);
+const vigente = r => r.estado !== 'CERRADO' && r.estado !== 'SUSPENDIDO';
+function opcionesDe(c) { return { nivel: ['N2', 'N3'], turno: ['DIURNO', 'NOCTURNO'], tipo: ['RUTINARIO', 'NO RUTINARIO'], simops: ['SI', 'NO'], estado: ESTADOS, lugar: LISTAS_DEMO.lugares.map(x => x.lugar), aut: LISTAS_DEMO.autoridades, resp: LISTAS_DEMO.autoridades, adc: LISTAS_DEMO.adcs }[c]; }
+function valorDemo(c, v) {
+  v = String(v == null ? '' : v).trim();
+  if (!v) throw new Error('Falta: ' + ETIQ[c]);
+  const op = opcionesDe(c);
+  if (op && !op.includes(v)) throw new Error('Valor no válido en ' + ETIQ[c]);
+  if (c === 'pers' && !/^[1-9]\d{0,2}$/.test(v)) throw new Error('N° de personas debe ser un número entre 1 y 999');
+  if (c === 'num' && !/^\d{3,10}$/.test(v)) throw new Error('El N° de permiso debe tener entre 3 y 10 dígitos');
+  return v;
+}
+async function demo(accion, d, token) {
+  const db = demoDB();
+  const clave = () => { const u = uid().replace(/-/g, ''); return u.slice(0, 4) + '-' + u.slice(4, 8) + '-' + u.slice(8, 12); };
+  if (accion === 'login') {
+    const u = db.usuarios.find(x => x.usuario === String(d.usuario || '').trim().toLowerCase());
+    if (!u || u.activo !== 'SI' || u.clave !== d.clave) throw new Error('Usuario o clave incorrectos.');
+    const t = uid(); db.sesiones[t] = u.usuario; guardarDB(db);
+    return { token: t, usuario: u.usuario, nombre: u.nombre, empresa: u.empresa, rol: u.rol, debeCambiar: !!u.debe };
+  }
+  const us = db.usuarios.find(x => x.usuario === db.sesiones[token]);
+  if (!us) { salir(true); throw new Error('Sesión vencida. Ingrese nuevamente.'); }
+  const adm = us.rol === 'admin';
+  const solo = ['resolver', 'validar', 'estado', 'usuarios', 'usuarioCrear', 'usuarioClave', 'usuarioActivo'];
+  if (solo.includes(accion) && !adm) throw new Error('No autorizado');
+  const co = {};
+  db.regs.forEach(r => { if (vigente(r)) { const k = r.lugar + '|' + r.fecha; (co[k] = co[k] || new Set()).add(r.empresa); } });
+  switch (accion) {
+    case 'config': return Object.assign({ estados: ESTADOS }, LISTAS_DEMO, { historico: undefined });
+    case 'registros': return db.regs.filter(r => adm || us.rol === 'jefatura' || r.empresa === us.empresa).map(r => Object.assign({}, r, { alerta_simops: vigente(r) && co[r.lugar + '|' + r.fecha].size > 1 ? 'SI' : 'NO' }));
+    case 'simops': return db.regs.some(r => r.lugar === d.lugar && r.fecha === hoyISO() && vigente(r) && r.empresa !== (adm ? d.empresa : us.empresa));
+    case 'guardar': {
+      if (us.rol === 'jefatura') throw new Error('El perfil Jefatura es de solo lectura.');
+      const empresa = adm ? String(d.empresa || '').trim() : us.empresa;
+      if (!empresa) throw new Error('Falta la empresa.');
+      const r = { fecha: hoyISO(), empresa, validacion: '', creado_por: us.usuario, creado_en: new Date().toLocaleString('es-PE') };
+      ['num', 'act', 'nivel', 'turno', 'lugar', 'tipo', 'aut', 'resp', 'sol', 'autz', 'adc', 'estado', 'docs', 'proc', 'obs', 'pers', 'simops'].forEach(c => r[c] = valorDemo(c, d[c]));
+      if (!adm && !['NUEVO', 'SERIE'].includes(r.estado)) throw new Error('El estado inicial solo puede ser NUEVO o SERIE.');
+      if (db.regs.some(x => x.num === r.num)) throw new Error('El N° de permiso ' + r.num + ' ya está registrado.');
+      db.regs.unshift(r); guardarDB(db); return { num: r.num };
+    }
+    case 'cambios': if (us.rol === 'jefatura') return []; return db.cambios.filter(c => adm || c.empresa === us.empresa);
+    case 'solicitar': {
+      if (us.rol === 'jefatura') throw new Error('El perfil Jefatura es de solo lectura.');
+      const reg = db.regs.find(r => r.num === String(d.num) && r.empresa === us.empresa);
+      if (adm) throw new Error('El administrador corrige directamente.');
+      if (!reg) throw new Error('No encontró ese permiso en su empresa.');
+      if (!CAMBIABLES.includes(d.campo)) throw new Error('Ese dato no se puede cambiar por solicitud.');
+      const nuevo = valorDemo(d.campo, d.nuevo), sust = String(d.sustento || '').trim();
+      if (sust.length < 10) throw new Error('Explique el motivo del cambio (mínimo 10 caracteres).');
+      db.cambios.unshift({ id: 'C' + Date.now(), num: reg.num, empresa: us.empresa, campo: d.campo, valor_actual: reg[d.campo], valor_nuevo: nuevo, sustento: sust, solicitado_por: us.usuario, fecha: new Date().toLocaleString('es-PE'), estado: 'Pendiente' });
+      guardarDB(db); return true;
+    }
+    case 'resolver': {
+      const c = db.cambios.find(x => x.id === d.id);
+      if (!c || c.estado !== 'Pendiente') throw new Error('La solicitud ya fue resuelta.');
+      if (d.aprobar) { const r = db.regs.find(x => x.num === c.num); r[c.campo] = c.valor_nuevo; r.validacion = ''; }
+      c.estado = d.aprobar ? 'Aprobada' : 'Rechazada'; c.resuelto_por = us.usuario; guardarDB(db); return true;
+    }
+    case 'validar': db.regs.find(r => r.num === d.num).validacion = d.ok ? 'OK' : ''; guardarDB(db); return true;
+    case 'estado': db.regs.find(r => r.num === d.num).estado = d.estado; guardarDB(db); return true;
+    case 'clave': {
+      if (us.clave !== d.actual) throw new Error('La clave actual no es correcta.');
+      if (!d.nueva || d.nueva.length < 8 || !/[A-Za-z]/.test(d.nueva) || !/\d/.test(d.nueva)) throw new Error('La clave debe tener al menos 8 caracteres, con letras y números.');
+      us.clave = d.nueva; us.debe = false; guardarDB(db); return true;
+    }
+    case 'usuarios': return db.usuarios.map(u => ({ usuario: u.usuario, nombre: u.nombre, empresa: u.empresa, rol: u.rol, activo: u.activo }));
+    case 'usuarioCrear': {
+      const u = String(d.usuario || '').trim().toLowerCase();
+      if (!/^[a-z0-9._-]{3,30}$/.test(u)) throw new Error('Usuario: 3 a 30 caracteres (letras, números, punto o guion).');
+      if (!String(d.nombre || '').trim()) throw new Error('Escriba el nombre de la persona.');
+      const rolN = d.rol === 'jefatura' ? 'jefatura' : 'contratista';
+      if (rolN === 'contratista' && !LISTAS_DEMO.empresas.includes(d.empresa)) throw new Error('Elija una empresa de la lista.');
+      if (db.usuarios.some(x => x.usuario === u)) throw new Error('Ese usuario ya existe.');
+      const k = clave(); db.usuarios.push({ usuario: u, nombre: d.nombre.trim(), empresa: rolN === 'jefatura' ? '' : d.empresa, rol: rolN, clave: k, activo: 'SI', debe: true }); guardarDB(db); return { usuario: u, clave: k };
+    }
+    case 'usuarioClave': { const u = db.usuarios.find(x => x.usuario === d.usuario); const k = clave(); u.clave = k; u.debe = true; guardarDB(db); return { usuario: u.usuario, clave: k }; }
+    case 'usuarioActivo': { const u = db.usuarios.find(x => x.usuario === d.usuario); if (u.usuario === us.usuario) throw new Error('No puede desactivar su propio usuario.'); u.activo = d.activo ? 'SI' : 'NO'; guardarDB(db); return true; }
+  }
+  throw new Error('Acción no válida');
+}
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fdate = s => /^\d{4}-\d{2}-\d{2}/.test(s || '') ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : (s || '');
+const adm = () => S.user && S.user.rol === 'admin';
+const veTodo = () => S.user && (S.user.rol === 'admin' || S.user.rol === 'jefatura');
+const btn = (a, arg, t, c = '') => `<button type="button" class="${c}" data-act="${a}" data-arg="${esc(arg)}">${esc(t)}</button>`;
+const aviso = (m, e) => { S.msg = m; S.err = !!e; };
+const area = l => (S.L.lugares.find(x => x.lugar === l) || { aa: '', al: '' });
+const opts = (arr, v, vacio = 'Seleccione') => `<option value="">${vacio}</option>` + arr.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('');
+
+function descargarCSV(nombre, filas) {
+  const celda = v => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + filas.map(f => f.map(celda).join(';')).join('\r\n')], { type: 'text/csv' }));
+  a.download = nombre; a.click();
+}
+const COLS = ['num', 'fecha', 'empresa', 'act', 'nivel', 'turno', 'lugar', 'tipo', 'aut', 'resp', 'sol', 'autz', 'adc', 'estado', 'docs', 'proc', 'obs', 'pers', 'simops', 'validacion'];
+const celdaRep = (r, c) => c === 'fecha' ? fdate(r[c]) : c === 'validacion' ? (r[c] === 'OK' ? 'ADC OK' : 'Pendiente ADC') : (r[c] == null ? '' : r[c]);
+const tituloRep = () => veTodo() ? 'Data Master · todas las empresas' : 'Reporte de permisos · ' + S.user.empresa;
+function resumenTexto(l) { return 'Total: ' + l.length + ' · Vigentes: ' + l.filter(vigente).length + ' · Pendientes de validación ADC: ' + l.filter(r => r.validacion !== 'OK').length; }
+
+/* Excel real (.xlsx) sin librerías: un zip sin comprimir con el XML de la hoja */
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return b => { let c = -1; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; }; })();
+function crearZip(files) {
+  const enc = new TextEncoder(), partes = [], cen = [], u16 = v => [v & 255, v >> 8 & 255], u32 = v => [v & 255, v >> 8 & 255, v >> 16 & 255, v >> 24 & 255];
+  let off = 0;
+  files.forEach(([n, s]) => {
+    const nb = enc.encode(n), d = enc.encode(s), c = CRC(d);
+    const h = [0x50, 0x4b, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(nb.length), ...u16(0)];
+    partes.push(new Uint8Array(h), nb, d);
+    cen.push(new Uint8Array([0x50, 0x4b, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(nb.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nb);
+    off += h.length + nb.length + d.length;
+  });
+  const cs = cen.reduce((a, b) => a + b.length, 0);
+  const fin = new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cs), ...u32(off), 0, 0]);
+  return new Blob([...partes, ...cen, fin], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function datosDashboard(l) {
+  const top = (k, lim, orden) => { let e = Object.entries(contar(l, k)); e = orden ? e.sort((a, b) => b[0].localeCompare(a[0])) : e.sort((a, b) => b[1] - a[1]); return e.slice(0, lim); };
+  const kpis = [['Permisos registrados', l.length], ['Vigentes (no cerrados ni suspendidos)', l.filter(vigente).length], ['Pendientes de validación ADC', l.filter(r => r.validacion !== 'OK').length]];
+  if (veTodo()) kpis.push(['Alerta SIMOPS (empresas distintas en el mismo lugar y fecha)', l.filter(r => r.alerta_simops === 'SI').length]);
+  const bloques = veTodo()
+    ? [{ titulo: 'Permisos por empresa', et: 'Empresa', filas: top('empresa', 10) }, { titulo: 'Permisos por estado', et: 'Estado', filas: top('estado', 10) }, { titulo: 'Lugares con más permisos', et: 'Lugar', filas: top('lugar', 10) }]
+    : [{ titulo: 'Permisos por estado', et: 'Estado', filas: top('estado', 10) }, { titulo: 'Lugares con más permisos', et: 'Lugar', filas: top('lugar', 10) }, { titulo: 'Permisos por fecha (últimos 10 días)', et: 'Fecha', filas: top('fecha', 10, true).map(([k, v]) => [fdate(k), v]) }];
+  return { kpis, bloques };
+}
+function crearXLSX(titulo, sub, cab, filas, dash) {
+  const X = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const col = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26 | 0; } return s; };
+  const c = (r, i, v, s) => `<c r="${col(i)}${r}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
+  const num = (r, i, v, s) => `<c r="${col(i)}${r}" s="${s}"><v>${Number(v) || 0}</v></c>`;
+  const anchos = cab.map((h, i) => Math.min(46, Math.max(11, h.length + 3, ...filas.slice(0, 300).map(f => String(f[i]).length + 2))));
+  const ult = col(cab.length - 1), n = filas.length + 4;
+  const NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', R = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const cab0 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const hoja = cab0 + `<worksheet ${NS}><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>` +
+    '<sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>' +
+    '<cols>' + anchos.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') + '</cols><sheetData>' +
+    `<row r="1" ht="24" customHeight="1">${c(1, 0, titulo, 2)}</row><row r="2">${c(2, 0, sub, 3)}</row><row r="4" ht="30" customHeight="1">${cab.map((h, i) => c(4, i, h, 1)).join('')}</row>` +
+    filas.map((f, j) => `<row r="${j + 5}">${f.map((v, i) => c(j + 5, i, v, 4)).join('')}</row>`).join('') +
+    `</sheetData><autoFilter ref="A4:${ult}${n}"/><pageMargins left="0.4" right="0.4" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+
+  /* Hoja Dashboard: indicadores, tablas y gráficos de barras nativos */
+  const filasD = {}; const ponF = (r, x, ht) => { (filasD[r] = filasD[r] || { ht, c: [] }).c.push(x); if (ht) filasD[r].ht = ht; };
+  ponF(1, c(1, 0, 'Dashboard · ' + titulo, 2), 24); ponF(2, c(2, 0, sub, 3));
+  dash.kpis.forEach(([t, v], i) => { ponF(4 + i, c(4 + i, 0, t, 6), 28); ponF(4 + i, num(4 + i, 1, v, 7)); });
+  const ini0 = 4 + dash.kpis.length + 2, graficos = [], anclas = [];
+  dash.bloques.forEach((b, i) => {
+    const s = ini0 + 16 * i, datos = b.filas.length ? b.filas : [['(sin datos)', 0]], fin = s + 1 + datos.length;
+    ponF(s, c(s, 0, b.titulo, 8)); ponF(s + 1, c(s + 1, 0, b.et, 1), 22); ponF(s + 1, c(s + 1, 1, 'Permisos', 1));
+    datos.forEach(([k, v], j) => { ponF(s + 2 + j, c(s + 2 + j, 0, k, 4)); ponF(s + 2 + j, num(s + 2 + j, 1, v, 5)); });
+    graficos.push(cab0 + '<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart>' +
+      `<c:title><c:tx><c:rich><a:bodyPr/><a:p><a:pPr><a:defRPr sz="1200" b="1"/></a:pPr><a:r><a:rPr lang="es-PE" sz="1200" b="1"/><a:t>${X(b.titulo)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/>` +
+      `<c:plotArea><c:layout/><c:barChart><c:barDir val="bar"/><c:grouping val="clustered"/><c:varyColors val="0"/><c:ser><c:idx val="0"/><c:order val="0"/><c:tx><c:strRef><c:f>Dashboard!$B$${s + 1}</c:f></c:strRef></c:tx><c:spPr><a:solidFill><a:srgbClr val="C8102E"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/>` +
+      '<c:dLbls><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>' +
+      `<c:cat><c:strRef><c:f>Dashboard!$A$${s + 2}:$A$${fin}</c:f></c:strRef></c:cat><c:val><c:numRef><c:f>Dashboard!$B$${s + 2}:$B$${fin}</c:f></c:numRef></c:val></c:ser><c:gapWidth val="60"/><c:axId val="5001"/><c:axId val="5002"/></c:barChart>` +
+      '<c:catAx><c:axId val="5001"/><c:scaling><c:orientation val="maxMin"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="5002"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>' +
+      '<c:valAx><c:axId val="5002"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="1"/><c:axPos val="t"/><c:numFmt formatCode="0" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="5001"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx></c:plotArea><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>');
+    anclas.push(`<xdr:twoCellAnchor><xdr:from><xdr:col>3</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${s - 1}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>12</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${s + 14}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="${i + 2}" name="Grafico ${i + 1}"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rId${i + 1}"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>`);
+  });
+  const hojaD = cab0 + `<worksheet ${NS} ${R}><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="52" customWidth="1"/><col min="2" max="2" width="14" customWidth="1"/><col min="3" max="3" width="3" customWidth="1"/></cols><sheetData>` +
+    Object.keys(filasD).map(Number).sort((a, b) => a - b).map(r => `<row r="${r}"${filasD[r].ht ? ` ht="${filasD[r].ht}" customHeight="1"` : ''}>${filasD[r].c.join('')}</row>`).join('') +
+    '</sheetData><pageMargins left="0.4" right="0.4" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="portrait"/><drawing r:id="rId1"/></worksheet>';
+  const dibujo = cab0 + '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' + anclas.join('') + '</xdr:wsDr>';
+  const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const rels = (arr) => cab0 + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + arr.map(([id, t, tg]) => `<Relationship Id="${id}" Type="${REL}/${t}" Target="${tg}"/>`).join('') + '</Relationships>';
+
+  const estilos = cab0 + `<styleSheet ${NS}>` +
+    '<fonts count="7"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="15"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FF5C6877"/><name val="Calibri"/></font><font><b/><sz val="22"/><color rgb="FF232A33"/><name val="Calibri"/></font><font><b/><sz val="12"/><name val="Calibri"/></font><font><b/><sz val="10"/><color rgb="FF5C6877"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF232A33"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF4F5F7"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD5DBE2"/></left><right style="thin"><color rgb="FFD5DBE2"/></right><top style="thin"><color rgb="FFD5DBE2"/></top><bottom style="thin"><color rgb="FFD5DBE2"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="9"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="1" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="6" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="1" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const CT = 'application/vnd.openxmlformats-officedocument.';
+  const archivos = [
+    ['[Content_Types].xml', cab0 + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      `<Override PartName="/xl/workbook.xml" ContentType="${CT}spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="${CT}spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}spreadsheetml.styles+xml"/><Override PartName="/xl/drawings/drawing1.xml" ContentType="${CT}drawing+xml"/>` +
+      graficos.map((g, i) => `<Override PartName="/xl/charts/chart${i + 1}.xml" ContentType="${CT}drawingml.chart+xml"/>`).join('') + '</Types>'],
+    ['_rels/.rels', rels([['rId1', 'officeDocument', 'xl/workbook.xml']])],
+    ['xl/workbook.xml', cab0 + `<workbook ${NS} ${R}><sheets><sheet name="Permisos" sheetId="1" r:id="rId1"/><sheet name="Dashboard" sheetId="2" r:id="rId3"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', rels([['rId1', 'worksheet', 'worksheets/sheet1.xml'], ['rId2', 'styles', 'styles.xml'], ['rId3', 'worksheet', 'worksheets/sheet2.xml']])],
+    ['xl/styles.xml', estilos],
+    ['xl/worksheets/sheet1.xml', hoja],
+    ['xl/worksheets/sheet2.xml', hojaD],
+    ['xl/worksheets/_rels/sheet2.xml.rels', rels([['rId1', 'drawing', '../drawings/drawing1.xml']])],
+    ['xl/drawings/drawing1.xml', dibujo],
+    ['xl/drawings/_rels/drawing1.xml.rels', rels(graficos.map((g, i) => ['rId' + (i + 1), 'chart', '../charts/chart' + (i + 1) + '.xml']))]
+  ].concat(graficos.map((g, i) => ['xl/charts/chart' + (i + 1) + '.xml', g]));
+  return crearZip(archivos);
+}
+function descargarXLSX() {
+  const l = filtrados();
+  const b = crearXLSX(tituloRep(), 'Generado el ' + fdate(hoyISO()) + ' · ' + resumenTexto(l), COLS.map(c => ETIQ[c]), l.map(r => COLS.map(c => celdaRep(r, c))), datosDashboard(l));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'bitacora_' + (veTodo() ? 'master' : S.user.empresa.replace(/\W+/g, '_')) + '_' + hoyISO() + '.xlsx'; a.click();
+}
+function bloqueImpresion() {
+  const l = filtrados();
+  return `<section class="impr"><h1>${esc(tituloRep())}</h1><p>Generado el ${fdate(hoyISO())} · ${esc(resumenTexto(l))}</p><table><thead><tr>${COLS.map(c => `<th>${esc(ETIQ[c])}</th>`).join('')}</tr></thead><tbody>${l.map(r => `<tr>${COLS.map(c => `<td>${esc(celdaRep(r, c))}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
+}
+function barras(titulo, conteo, o = {}) {
+  let e = Object.entries(conteo);
+  e = o.porClave ? e.sort((a, b) => b[0].localeCompare(a[0])) : e.sort((a, b) => b[1] - a[1]);
+  e = e.slice(0, o.lim || 99);
+  const max = Math.max(1, ...e.map(x => x[1]));
+  const filas = e.map(([k, v]) => `<div class="barra"><span>${esc(o.fmt ? o.fmt(k) : (k || '(sin dato)'))}</span><span><i style="width:${Math.round(v / max * 100)}%"></i></span><b>${v}</b></div>`).join('');
+  return `<div class="card"><h2>${esc(titulo)}</h2>${filas || '<span class="muted">Sin datos</span>'}</div>`;
+}
+const botonesRep = () => `<div class="row noprint">${btn('xlsx', '', 'Descargar Excel', 'r')}${btn('imprimir', '', 'Imprimir / PDF')}</div>`;
+const banner = (kicker, titulo) => `<div class="banner"><div><small>${esc(kicker)}</small><h1>${esc(titulo)}</h1><span>Actualizado al ${fdate(hoyISO())}</span></div>${botonesRep()}</div>`;
+function resumen(l) {
+  const k = [[l.length, 'Permisos registrados', 'Total de permisos de este reporte.'], [l.filter(vigente).length, 'Vigentes', 'Permisos que no están cerrados ni suspendidos.'], [l.filter(r => r.validacion !== 'OK').length, 'Pendientes de validación ADC', 'Permisos que el ADC todavía no valida.']];
+  if (veTodo()) k.push([l.filter(r => r.alerta_simops === 'SI').length, 'Alerta SIMOPS', 'Empresas distintas con permiso vigente en el mismo lugar y fecha.']);
+  return `<div class="grid">${k.map(([v, t, d]) => `<div class="card kp"><span class="kpi">${v}</span><b>${t}</b><small class="muted">${d}</small></div>`).join('')}</div>`;
+}
+function vReporte() {
+  const l = filtrados();
+  return banner('REPORTE DE PERMISOS', S.user.empresa) + vFiltros() + resumen(l) +
+    `<div class="grid">${barras('Permisos por estado', contar(l, 'estado'))}${barras('Lugares con más permisos', contar(l, 'lugar'), { lim: 6 })}${barras('Permisos por fecha (últimos 8 días)', contar(l, 'fecha'), { lim: 8, porClave: true, fmt: fdate })}</div>` + bloqueImpresion();
+}
+function vDashboard() {
+  const l = filtrados();
+  return banner('DASHBOARD', 'Todas las empresas') + vFiltros() + resumen(l) +
+    `<div class="grid">${barras('Permisos por empresa', contar(l, 'empresa'), { lim: 10 })}${barras('Permisos por estado', contar(l, 'estado'))}${barras('Lugares con más permisos', contar(l, 'lugar'), { lim: 8 })}</div>` + bloqueImpresion();
+}
+const contar = (lista, k) => lista.reduce((o, r) => (o[r[k]] = (o[r[k]] || 0) + 1, o), {});
+function filtrados() {
+  const f = S.f, q = f.q.toLowerCase();
+  return S.regs.filter(r => (!q || [r.num, r.act, r.lugar, r.sol, r.empresa].join(' ').toLowerCase().includes(q)) && (!f.estado || r.estado === f.estado) && (!f.empresa || r.empresa === f.empresa) && (!f.desde || r.fecha >= f.desde) && (!f.hasta || r.fecha <= f.hasta));
+}
+
+/* ---------- Sesión ---------- */
+async function entrar(usuario, clave) {
+  const u = await llamar('login', { usuario, clave });
+  S.user = u; ALM.s.setItem('bitacora_sesion', JSON.stringify(u));
+  S.tab = u.debeCambiar ? 'clave' : (u.rol !== 'contratista' ? 'master' : 'nuevo');
+  await cargar();
+}
+function salir(vencida) {
+  S.user = null; ALM.s.removeItem('bitacora_sesion'); S.tab = null; S.regs = []; S.cambios = []; S.draft = {}; S.abierto = '';
+  if (vencida) aviso('Su sesión venció. Ingrese nuevamente.', true); else aviso('');
+  pintar();
+}
+async function cargar() {
+  const [L, regs, cambios] = await Promise.all([llamar('config'), llamar('registros'), llamar('cambios')]);
+  S.L = L; S.regs = regs; S.cambios = cambios;
+  if (adm()) S.usuarios = await llamar('usuarios');
+}
+
+/* ---------- Pantallas ---------- */
+function vLogin() {
+  return `<div class="login"><div class="lado">
+  <div class="logo"><i>95</i><b>LOTE 95<br>PERMISOS DE TRABAJO</b></div>
+  <div><h1>Bitácora de permisos de trabajo</h1><p>Cada empresa registra sus permisos en un solo lugar. El administrador consolida la información en la Data Master.</p>
+  <div class="feat"><div><span>1</span><div><b>Ingrese con su usuario</b><br>Se lo entrega el administrador. Solo verá la información de su empresa.</div></div>
+  <div><span>2</span><div><b>Registre con datos validados</b><br>Listas, autoridades y alertas de trabajo simultáneo (SIMOPS).</div></div>
+  <div><span>3</span><div><b>Consulte su reporte</b><br>Lo registrado no se modifica: las correcciones se piden con sustento.</div></div></div></div>
+  <small>Herramienta de apoyo para el registro de permisos de trabajo.</small></div>
+  <div class="caja"><form class="form" id="fLogin" autocomplete="off"><div><h2>Bienvenido</h2></div><div class="sub">Ingrese con su usuario y clave.</div>
+  ${S.msg ? `<div class="msg ${S.err ? 'e' : ''}" role="alert">${esc(S.msg)}</div>` : ''}
+  <label>Usuario<input id="lu" required autocomplete="username" autocapitalize="none" placeholder="Ej. transber1"></label>
+  <label>Clave<span class="pw"><input id="lc" type="password" required autocomplete="current-password" placeholder="Su clave"><button type="button" data-act="verClave">Mostrar</button></span></label>
+  <button class="p go" id="lb">Ingresar</button>
+  ${DEMO ? '<div class="box" style="font-size:13px">Modo demostración (datos solo en este navegador):\nadmin / admin2026\ntransber / demo2026\nransa / demo2026\njefe / demo2026</div>' : '<span class="muted">¿Sin acceso o sin clave? Solicítelo al administrador.</span>'}</form></div></div>`;
+}
+function vMenu() {
+  const t = S.user.rol === 'jefatura' ? [['master', 'Data Master'], ['dashboard', 'Dashboard']] : adm() ? [['master', 'Data Master'], ['solicitudes', 'Solicitudes (' + S.cambios.filter(c => c.estado === 'Pendiente').length + ')'], ['dashboard', 'Dashboard'], ['usuarios', 'Usuarios']]
+    : [['nuevo', 'Nuevo registro'], ['registros', 'Mis registros'], ['reporte', 'Mi reporte'], ['solicitudes', 'Mis solicitudes']];
+  return t.map(x => btn('tab', x[0], x[1], S.tab === x[0] ? 'on' : '')).join('');
+}
+const campoHTML = (k, tipo, o) => {
+  const v = S.draft[k] || '', et = ETIQ[k] + ' *';
+  if (tipo === 'sel') return `<label>${et}<select data-f="${k}">${opts(o, v)}</select></label>`;
+  if (tipo === 'lugar') return `<label>${et}<select data-f="lugar">${opts(S.L.lugares.map(x => x.lugar), v)}</select></label>`;
+  if (tipo === 'aut') return `<label>${et}<select data-f="${k}">${opts(S.L.autoridades, v)}</select></label>`;
+  if (tipo === 'adc') return `<label>${et}<select data-f="adc">${opts(S.L.adcs, v)}</select></label>`;
+  if (tipo === 'area') return `<label>${et}<textarea rows="3" data-f="${k}">${esc(v)}</textarea></label>`;
+  return `<label>${et}<input data-f="${k}" value="${esc(v)}"${k === 'num' ? ' inputmode="numeric"' : ''}></label>`;
+};
+const nombrePaso = i => i < FORM.length ? FORM[i][0].replace(/^\d\.\s*/, '') : 'Revisar y guardar';
+function faltan(p) {
+  const cs = FORM[p - 1][1], f = cs.filter(([k]) => !String(S.draft[k] || '').trim()).map(([k]) => ETIQ[k]);
+  if (f.length) return 'Complete: ' + f.join(', ') + '.';
+  if (S.draft.num && !/^\d{3,10}$/.test(S.draft.num.trim())) return 'El N° de permiso debe tener entre 3 y 10 dígitos.';
+  if (S.draft.pers && !/^[1-9]\d{0,2}$/.test(S.draft.pers.trim())) return 'N° de personas debe ser un número entre 1 y 999.';
+  return '';
+}
+function vNuevo() {
+  const n = FORM.length + 1, p = S.paso;
+  const pasos = Array.from({ length: n }, (_, i) => `<div class="paso ${i + 1 === p ? 'on' : i + 1 < p ? 'ok' : ''}"><span class="c">${i + 1 < p ? '✓' : i + 1}</span><span>${nombrePaso(i)}</span></div>`).join('');
+  let cuerpo;
+  if (p <= FORM.length) {
+    const [, cs] = FORM[p - 1];
+    const auto = p === 1 ? `<label>Empresa<input value="${esc(S.user.empresa)}" disabled></label><label>Fecha de registro<input value="${fdate(hoyISO())}" disabled></label>` : '';
+    cuerpo = `<section class="card"><div class="cab"><h2>${nombrePaso(p - 1)}</h2><span class="muted">Los campos con * son obligatorios</span></div><div class="grid">${auto}${cs.map(([k, t, o]) => campoHTML(k, t, o)).join('')}</div>${p === 2 ? '<div id="infoLugar">' + vInfoLugar() + '</div>' : ''}</section>`;
+  } else {
+    const a = area(S.draft.lugar), ks = FORM.flatMap(f => f[1].map(c => c[0]));
+    cuerpo = `<section class="card"><div class="cab"><h2>Revisar y guardar</h2><span class="muted">Verifique los datos antes de guardar</span></div>
+    <div class="res"><div><small>Empresa</small>${esc(S.user.empresa)}</div>${ks.map(k => `<div><small>${ETIQ[k]}</small>${esc(S.draft[k]) || '—'}</div>`).join('')}<div><small>Autoridad de Área</small>${esc(a.aa) || '—'}</div><div><small>Autoridad Local</small>${esc(a.al) || '—'}</div></div>
+    ${S.simops ? '<div class="msg" style="background:#fff1d6;border-color:#e0b25a"><b>Posible SIMOPS:</b> hay otra actividad vigente hoy en este lugar.</div>' : ''}
+    <div class="msg">Al guardar, el registro queda bloqueado. Para corregirlo deberá enviar una solicitud con sustento.</div></section>`;
+  }
+  return `<div><h1>Nuevo registro · ${esc(S.user.empresa)}</h1></div><div class="pasos">${pasos}</div><div class="prog"><i style="width:${p / n * 100}%"></i></div><div class="muted">Paso ${p} de ${n}: ${nombrePaso(p - 1)}</div>${cuerpo}
+  <div class="acciones"><div class="row">${p > 1 ? btn('atras', '', '← Atrás') : ''}${btn('limpiar', '', 'Limpiar')}</div><div>${p < n ? btn('sig', '', 'Siguiente →', 'p') : btn('guardar', '', 'Guardar registro', 'p')}</div></div>`;
+}
+function vInfoLugar() {
+  const l = S.draft.lugar; if (!l) return '';
+  const a = area(l);
+  return `<div class="box">Autoridad de Área: ${esc(a.aa || 'Sin dato')}\nAutoridad Local: ${esc(a.al || 'Sin dato')}</div>` + (S.simops ? '<div class="msg" style="background:#fff1d6;border-color:#9a5b00"><b>Posible trabajo simultáneo (SIMOPS):</b> hoy hay otra actividad vigente en este lugar. Coordine con la Autoridad de Área.</div>' : '');
+}
+function vFiltros() {
+  const emp = veTodo() ? `<label>Empresa<select data-q="empresa">${opts([...new Set(S.regs.map(r => r.empresa))].sort(), S.f.empresa, 'Todas')}</select></label>` : '';
+  return `<div class="card noprint"><div class="grid"><label>Buscar<input data-q="q" value="${esc(S.f.q)}" placeholder="N°, actividad, lugar…"></label>${emp}
+  <label>Estado<select data-q="estado">${opts(ESTADOS, S.f.estado, 'Todos')}</select></label><label>Desde<input type="date" data-q="desde" value="${S.f.desde}"></label><label>Hasta<input type="date" data-q="hasta" value="${S.f.hasta}"></label></div></div>`;
+}
+function vTabla() {
+  const lista = filtrados();
+  const filas = lista.map(r => {
+    const ab = S.abierto === r.num;
+    return `<tr class="fila" data-act="abrir" data-arg="${esc(r.num)}"><td><b>${esc(r.num)}</b></td><td>${fdate(r.fecha)}</td>${veTodo() ? `<td>${esc(r.empresa)}</td>` : ''}<td>${esc(r.act)}</td><td>${esc(r.lugar)}</td><td>${esc(r.nivel)}</td><td>${esc(r.turno)}</td><td><span class="tag">${esc(r.estado)}</span></td><td><span class="tag ${r.validacion === 'OK' ? 'good' : 'warn'}">${r.validacion === 'OK' ? 'ADC OK' : 'Pendiente ADC'}</span></td><td>${r.alerta_simops === 'SI' ? '<span class="tag warn">SIMOPS</span>' : ''}</td></tr>${ab ? `<tr><td colspan="${veTodo() ? 10 : 9}">${vDetalle(r)}</td></tr>` : ''}`;
+  }).join('');
+  return `<div class="row noprint">${btn('xlsx', '', 'Descargar Excel', 'r')}${btn('csv', '', 'CSV')}${btn('imprimir', '', 'Imprimir / PDF')}<span class="muted">${lista.length} registro(s)</span></div>
+  <div class="card tabla"><table><thead><tr><th>N°</th><th>Fecha</th>${veTodo() ? '<th>Empresa</th>' : ''}<th>Actividad</th><th>Lugar</th><th>Nivel</th><th>Turno</th><th>Estado</th><th>Validación</th><th></th></tr></thead><tbody>${filas || `<tr><td colspan="10" class="muted">Sin registros.</td></tr>`}</tbody></table></div>` + bloqueImpresion();
+}
+function vDetalle(r) {
+  const a = area(r.lugar);
+  const campos = ['empresa', 'fecha', 'num', 'act', 'nivel', 'turno', 'lugar', 'tipo', 'aut', 'resp', 'sol', 'autz', 'adc', 'estado', 'docs', 'proc', 'obs', 'pers', 'simops', 'validacion'];
+  const g = campos.map(k => `<div><small class="muted">${ETIQ[k]}</small><div>${esc(k === 'fecha' ? fdate(r[k]) : r[k]) || '—'}</div></div>`).join('') + `<div><small class="muted">Autoridad de Área</small><div>${esc(a.aa) || '—'}</div></div><div><small class="muted">Autoridad Local</small><div>${esc(a.al) || '—'}</div></div><div><small class="muted">Registrado por</small><div>${esc(r.creado_por)} · ${esc(r.creado_en)}</div></div>`;
+  const acc = adm() ? `<div class="row noprint">Estado: ${ESTADOS.map(e => btn('estado', r.num + '|' + e, e, r.estado === e ? 'on' : '')).join('')}${btn('validar', r.num + '|1', 'Validar ADC', 'ok')}${r.validacion === 'OK' ? btn('validar', r.num + '|0', 'Quitar validación') : ''}</div>`
+    : S.user.rol === 'jefatura' ? '' : `<div class="noprint">${S.cambio && S.cambio.num === r.num ? vCambio() : btn('pedir', r.num, 'Solicitar cambio', 'p')}</div>`;
+  return `<div class="grid">${g}</div>${acc}`;
+}
+function vCambio() {
+  const c = S.cambio, op = c.campo === 'lugar' ? S.L.lugares.map(x => x.lugar) : (c.campo === 'aut' || c.campo === 'resp') ? S.L.autoridades : c.campo === 'adc' ? S.L.adcs : ({ nivel: ['N2', 'N3'], turno: ['DIURNO', 'NOCTURNO'], tipo: ['RUTINARIO', 'NO RUTINARIO'], simops: ['SI', 'NO'], estado: ESTADOS }[c.campo]);
+  const campo = CAMBIABLES.map(k => `<option value="${k}" ${k === c.campo ? 'selected' : ''}>${ETIQ[k]}</option>`).join('');
+  const nuevo = op ? `<select data-c="nuevo">${opts(op, c.nuevo)}</select>` : `<input data-c="nuevo" value="${esc(c.nuevo)}">`;
+  return `<div class="card" style="border-color:#0b5cad"><h2>Solicitar cambio al permiso ${esc(c.num)}</h2><div class="grid"><label>Dato a corregir<select data-c="campo">${campo}</select></label><label>Valor nuevo<span>${nuevo}</span></label></div>
+  <label>Sustento del cambio * (se enviará por correo al administrador)<textarea rows="3" data-c="sustento">${esc(c.sustento)}</textarea></label>
+  <div class="row">${btn('enviarCambio', '', 'Enviar solicitud', 'p')}${btn('cancelarCambio', '', 'Cancelar')}</div></div>`;
+}
+function vSolicitudes() {
+  const l = S.cambios;
+  const f = l.map(c => `<div class="card"><div class="row"><b>PT ${esc(c.num)}</b><span class="tag">${esc(c.empresa)}</span><span class="tag ${c.estado === 'Aprobada' ? 'good' : c.estado === 'Rechazada' ? 'bad' : 'warn'}">${esc(c.estado)}</span></div>
+  <div>${esc(ETIQ[c.campo])}: "${esc(c.valor_actual)}" → "${esc(c.valor_nuevo)}"</div><div class="muted">Sustento: ${esc(c.sustento)}<br>Solicitó ${esc(c.solicitado_por)} · ${esc(c.fecha)}</div>
+  ${adm() && c.estado === 'Pendiente' ? `<div class="row">${btn('resolver', c.id + '|1', 'Aprobar y aplicar', 'ok')}${btn('resolver', c.id + '|0', 'Rechazar', 'no')}</div>` : ''}</div>`).join('');
+  return `<h1>${adm() ? 'Solicitudes de cambio' : 'Mis solicitudes'}</h1>${f || '<div class="card muted">No hay solicitudes.</div>'}`;
+}
+function vUsuarios() {
+  const nuevo = S.claveNueva ? `<div class="msg"><b>Clave de ${esc(S.claveNueva.usuario)}:</b> <code>${esc(S.claveNueva.clave)}</code><br>Entréguela a la persona. No volverá a mostrarse y deberá cambiarla al ingresar.</div>` : '';
+  const f = S.usuarios.map(u => `<tr><td>${esc(u.usuario)}</td><td>${esc(u.nombre)}</td><td>${esc(u.empresa) || '—'}</td><td>${esc(u.rol)}</td><td>${u.activo === 'SI' ? 'Activo' : 'Desactivado'}</td><td class="row">${u.rol !== 'admin' ? btn('claveUsuario', u.usuario, 'Reiniciar clave') + btn('activo', u.usuario + '|' + (u.activo === 'SI' ? 0 : 1), u.activo === 'SI' ? 'Desactivar' : 'Activar') : ''}</td></tr>`).join('');
+  return `<h1>Usuarios</h1>${nuevo}<section class="card"><h2>Nuevo usuario</h2><div class="grid"><label>Perfil<select id="nr"><option value="contratista">Contratista (una empresa)</option><option value="jefatura">Jefatura (solo lectura, todas las empresas)</option></select></label><label>Usuario<input id="nu" placeholder="ej. transber1"></label><label>Nombre<input id="nn"></label><label>Empresa (solo contratistas)<select id="ne">${opts(S.L.empresas, '')}</select></label></div><div>${btn('crearUsuario', '', 'Crear usuario', 'p')}</div></section>
+  <div class="card tabla"><table><thead><tr><th>Usuario</th><th>Nombre</th><th>Empresa</th><th>Rol</th><th>Estado</th><th></th></tr></thead><tbody>${f}</tbody></table></div>`;
+}
+function vClave() {
+  return `<h1>Cambiar clave</h1>${S.user.debeCambiar ? '<div class="msg">Es su primer ingreso: cambie la clave para continuar.</div>' : ''}<section class="card" style="max-width:420px"><label>Clave actual<input id="ca" type="password" autocomplete="current-password"></label><label>Clave nueva (8 o más, con letras y números)<input id="cn" type="password" autocomplete="new-password"></label><label>Repita la clave nueva<input id="cr" type="password" autocomplete="new-password"></label><div>${btn('cambiarClave', '', 'Guardar clave', 'p')}</div></section>`;
+}
+function vistas() {
+  switch (S.tab) {
+    case 'nuevo': return vNuevo();
+    case 'registros': return `<h1>Mis registros · ${esc(S.user.empresa)}</h1>${vFiltros()}${vTabla()}`;
+    case 'master': return `<h1>Data Master</h1>${vFiltros()}${resumen(filtrados())}${vTabla()}`;
+    case 'reporte': return vReporte();
+    case 'dashboard': return vDashboard();
+    case 'solicitudes': return vSolicitudes();
+    case 'usuarios': return vUsuarios();
+    case 'clave': return vClave();
+  }
+  return '';
+}
+const ini = n => String(n || '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase() || 'U';
+function pintar() {
+  if (!S.user) { $('raiz').innerHTML = vLogin(); return; }
+  $('raiz').innerHTML = (DEMO ? '<div class="demo">Modo demostración: los datos se guardan solo en este navegador.</div>' : '') +
+    `<div class="top"><div class="in"><div class="marca"><small>LOTE 95 · PERMISOS DE TRABAJO</small><b>Bitácora de permisos</b></div>
+    <div class="usr"><span class="av">${esc(ini(S.user.nombre))}</span><span>${adm() ? 'Perfil Administrador' : S.user.rol === 'jefatura' ? 'Perfil Jefatura' : 'Perfil Contratista'} · ${esc(S.user.empresa || S.user.nombre)}</span>${btn('tab', 'clave', 'Cambiar clave', 'sm')}${btn('salir', '', 'Salir', 'sm')}</div></div></div>` +
+    (S.user.debeCambiar ? '' : `<nav><div class="pills">${vMenu()}</div></nav>`) + `<main>${S.msg ? `<div class="msg ${S.err ? 'e' : ''}" role="status">${esc(S.msg)}</div>` : ''}${vistas()}</main>` +
+    '<div class="pie">Herramienta de apoyo para el registro de permisos de trabajo del Lote 95.</div>';
+}
+
+/* ---------- Acciones ---------- */
+async function ejecutar(fn, ok) {
+  if (S.ocupado) return; S.ocupado = true; document.body.style.cursor = 'wait';
+  try { await fn(); if (ok) aviso(ok); } catch (e) { aviso(e.message, true); }
+  S.ocupado = false; document.body.style.cursor = ''; pintar(); scrollTo(0, 0);
+}
+const ACT = {
+  tab: v => { S.tab = v; aviso(''); S.abierto = ''; S.cambio = null; pintar(); },
+  salir: () => salir(false),
+  abrir: v => { S.abierto = S.abierto === v ? '' : v; S.cambio = null; pintar(); },
+  limpiar: () => { S.draft = {}; S.paso = 1; S.simops = false; aviso(''); pintar(); },
+  verClave: () => { const c = $('lc'), b = document.querySelector('[data-act="verClave"]'); c.type = c.type === 'password' ? 'text' : 'password'; b.textContent = c.type === 'password' ? 'Mostrar' : 'Ocultar'; },
+  sig: () => { const m = faltan(S.paso); if (m) { aviso(m, true); pintar(); scrollTo(0, 0); return; } aviso(''); S.paso++; pintar(); scrollTo(0, 0); },
+  atras: () => { aviso(''); S.paso = Math.max(1, S.paso - 1); pintar(); scrollTo(0, 0); },
+  imprimir: () => print(),
+  xlsx: () => descargarXLSX(),
+  csv: () => {
+    const k = ['num', 'fecha', 'empresa', 'act', 'nivel', 'turno', 'lugar', 'tipo', 'aut', 'resp', 'sol', 'autz', 'adc', 'estado', 'docs', 'proc', 'obs', 'pers', 'simops', 'validacion'];
+    descargarCSV('bitacora_' + hoyISO() + '.csv', [k.map(c => ETIQ[c])].concat(filtrados().map(r => k.map(c => celdaRep(r, c)))));
+  },
+  guardar: () => {
+    if (!confirm('Al guardar, el registro queda bloqueado y solo se podrá corregir con una solicitud sustentada. ¿Guardar?')) return;
+    ejecutar(async () => { await llamar('guardar', S.draft); S.draft = {}; S.paso = 1; S.simops = false; S.regs = await llamar('registros'); S.tab = 'registros'; S.abierto = ''; }, 'Registro guardado y bloqueado.');
+  },
+  pedir: v => { S.cambio = { num: v, campo: 'act', nuevo: '', sustento: '' }; pintar(); },
+  cancelarCambio: () => { S.cambio = null; pintar(); },
+  enviarCambio: () => ejecutar(async () => { await llamar('solicitar', S.cambio); S.cambio = null; S.cambios = await llamar('cambios'); S.tab = 'solicitudes'; }, 'Solicitud enviada. El administrador recibirá un correo con su sustento; el registro no cambia hasta que se apruebe.'),
+  resolver: v => { const [id, ap] = v.split('|'); ejecutar(async () => { await llamar('resolver', { id, aprobar: ap === '1' }); await cargar(); }, ap === '1' ? 'Cambio aplicado. El permiso vuelve a quedar pendiente de validación ADC.' : 'Solicitud rechazada.'); },
+  estado: v => { const [num, estado] = v.split('|'); ejecutar(async () => { await llamar('estado', { num, estado }); S.regs = await llamar('registros'); }, 'Estado actualizado.'); },
+  validar: v => { const [num, o] = v.split('|'); ejecutar(async () => { await llamar('validar', { num, ok: o === '1' }); S.regs = await llamar('registros'); }, o === '1' ? 'Validado por ADC.' : 'Validación retirada.'); },
+  crearUsuario: () => ejecutar(async () => { S.claveNueva = await llamar('usuarioCrear', { usuario: $('nu').value, nombre: $('nn').value, empresa: $('ne').value, rol: $('nr').value }); S.usuarios = await llamar('usuarios'); }),
+  claveUsuario: v => { if (confirm('¿Reiniciar la clave de ' + v + '?')) ejecutar(async () => { S.claveNueva = await llamar('usuarioClave', { usuario: v }); }); },
+  activo: v => { const [usuario, a] = v.split('|'); ejecutar(async () => { await llamar('usuarioActivo', { usuario, activo: a === '1' }); S.usuarios = await llamar('usuarios'); }, 'Usuario actualizado.'); },
+  cambiarClave: () => ejecutar(async () => {
+    if ($('cn').value !== $('cr').value) throw new Error('La clave nueva no coincide.');
+    await llamar('clave', { actual: $('ca').value, nueva: $('cn').value });
+    S.user.debeCambiar = false; ALM.s.setItem('bitacora_sesion', JSON.stringify(S.user)); S.tab = veTodo() ? 'master' : 'nuevo'; await cargar();
+  }, 'Clave actualizada.')
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) { e.stopPropagation(); ACT[b.dataset.act](b.dataset.arg); } });
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'fLogin') return; e.preventDefault();
+  const b = $('lb'); b.disabled = true; b.textContent = 'Ingresando…';
+  entrar($('lu').value, $('lc').value).then(pintar).catch(er => { aviso(er.message, true); pintar(); });
+});
+const alEditar = e => {
+  const t = e.target;
+  if (t.dataset.f) S.draft[t.dataset.f] = t.value;
+  if (t.dataset.q) { S.f[t.dataset.q] = t.value; if (t.dataset.q !== 'q') pintar(); else { const p = t.selectionStart; pintar(); const n = document.querySelector('[data-q="q"]'); n.focus(); n.setSelectionRange(p, p); } }
+  if (t.dataset.c) { S.cambio[t.dataset.c] = t.value; if (t.dataset.c === 'campo') { S.cambio.nuevo = ''; pintar(); } }
+};
+document.addEventListener('input', alEditar);
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.tagName === 'SELECT' && (t.dataset.f || t.dataset.c)) alEditar(e);
+  if (t.dataset.f === 'lugar') { S.simops = false; $('infoLugar').innerHTML = vInfoLugar(); try { S.simops = await llamar('simops', { lugar: t.value }); } catch (x) { S.simops = false; } $('infoLugar').innerHTML = vInfoLugar(); }
+});
+
+(async function inicio() {
+  if (S.user) { try { S.tab = S.user.debeCambiar ? 'clave' : (S.user.rol !== 'contratista' ? 'master' : 'nuevo'); await cargar(); } catch (e) { salir(true); return; } }
+  pintar();
+})();
+</script>
+</body>
+</html>
